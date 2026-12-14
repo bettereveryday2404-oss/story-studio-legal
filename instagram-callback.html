@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>story-studio: finish the Instagram login</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Almost done</h1>
+<p>Copy the address below and paste it into the story-studio dashboard on your Mac, then click <b>Finish</b>.</p>
+<p><textarea id="addr" readonly rows="4" style="width:100%;font:13px monospace"></textarea></p>
+<p><button id="copy" type="button">Copy address</button> <span id="done"></span></p>
+<p class="meta">It holds a one-time code from Facebook, not your password. The code only works together with the app
+secret stored on your Mac, and expires within minutes. This page loads nothing else and sends nothing anywhere.</p>
+<script>
+var a = document.getElementById("addr"); a.value = location.href;
+document.getElementById("copy").onclick = function () {
+  a.select(); var ok = false;
+  try { navigator.clipboard.writeText(a.value); ok = true; } catch (e) { ok = document.execCommand("copy"); }
+  document.getElementById("done").textContent = ok ? "Copied" : "Select the text and copy it";
+};
+</script>
+</body></html>
